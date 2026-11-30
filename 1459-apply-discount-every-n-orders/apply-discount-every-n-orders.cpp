@@ -2,10 +2,11 @@ class Cashier {
 public:
     int org, cur = 1;
     double dis;
-    unordered_map<int, int> m;
+    vector<int> m;
     Cashier(int n, int discount, vector<int>& products, vector<int>& prices) {
         org = n;
         dis = discount;
+        m.resize(201, 0);
 
         for (int i = 0; i < products.size(); i++) {
             int product_id = products[i], price = prices[i];
