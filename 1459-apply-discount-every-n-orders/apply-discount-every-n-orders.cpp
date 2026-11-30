@@ -2,7 +2,7 @@ class Cashier {
 public:
     int org, cur = 1;
     double dis;
-    map<int, int> m;
+    unordered_map<int, int> m;
     Cashier(int n, int discount, vector<int>& products, vector<int>& prices) {
         org = n;
         dis = discount;
@@ -24,9 +24,8 @@ public:
 
         if (cur == org) {
             cur = 1;
-            cout << bill << " " << ((100.00 - dis) / 100.00) << endl;
-            double final_bill = bill * ((100.00 - dis) / 100.00);
-            return final_bill;
+
+            return bill * ((100.00 - dis) / 100.00);
         }
 
         cur++;
