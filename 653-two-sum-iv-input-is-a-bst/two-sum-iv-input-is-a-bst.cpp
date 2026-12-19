@@ -30,6 +30,7 @@ public:
         helper(root->right, k);
     }
     bool findTarget(TreeNode* root, int k) {
+        m.clear();
         helper(root, k);
 
         return flag;
