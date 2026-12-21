@@ -1,9 +1,8 @@
-# Write your MySQL query statement below
-
-SELECT (
-    SELECT DISTINCT salary
-    from employee
-    ORDER BY salary DESC
-    LIMIT 1 OFFSET 1
-) AS SecondHighestSalary;
+with a as (
+    select salary, dense_rank() over(order by salary desc) as rn
+    from Employee
+)
+select max(salary) as SecondHighestSalary
+from a 
+where rn = 2;
 
