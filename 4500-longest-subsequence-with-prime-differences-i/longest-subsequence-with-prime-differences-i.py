@@ -1,10 +1,5 @@
 class Solution:
     def longestGoodSubsequence(self, nums: list[int]) -> int:
 
-        n = len(nums)
-        if n%2 == 0:
-            return n//2
-        else:
-            return n//2 +1 
-        
-        
+
+        return len(nums)//2 if len(nums)%2 ==0 else len(nums)//2 + 1
