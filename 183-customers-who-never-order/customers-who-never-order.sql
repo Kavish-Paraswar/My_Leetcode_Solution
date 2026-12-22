@@ -1,10 +1,10 @@
 # Write your MySQL query statement below
 
 
-select C.name as Customers
-
+Select C.name as Customers
 from Customers C
-left join Orders O 
-ON C.id = O.customerId
-group by C.id
-having count(O.customerId) = 0;
+where not exists (
+    select name 
+    from Orders O
+    where O.customerId = C.id
+);
