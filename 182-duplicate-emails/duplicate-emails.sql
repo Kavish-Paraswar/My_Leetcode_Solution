@@ -1,7 +1,12 @@
 # Write your MySQL query statement below
+ 
+WITH A AS(
+    Select email , Count(*) as cnt
+    from person 
+    group by email
 
+ )
 
-select P.email as Email
-from Person P
-group by P.email
-having count(*) > 1
+ select email as Email 
+ from A 
+ where cnt > 1;
