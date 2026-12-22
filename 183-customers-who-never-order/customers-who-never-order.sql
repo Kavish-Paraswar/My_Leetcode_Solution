@@ -3,8 +3,7 @@
 
 Select C.name as Customers
 from Customers C
-where not exists (
-    select name 
-    from Orders O
-    where O.customerId = C.id
+where C.id not in (
+    select customerId
+    from Orders
 );
