@@ -7,8 +7,6 @@ with A as (
     group by O.product_id
 )
 
-Select distinct(P.product_name) , A.unit 
-from A 
-JOIN Products P 
-ON A.product_id  = P.product_id
-where A.unit >= 100
+Select P.product_name , A.unit 
+from A ,Products P 
+WHERE A.product_id  = P.product_id AND A.unit >= 100
