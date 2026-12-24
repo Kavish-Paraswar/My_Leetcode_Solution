@@ -1,55 +1,55 @@
 class Solution {
 public:
+    int dir[4][2] = {{-1, 0}, {1, 0}, {0, 1}, {0, -1}};
     int orangesRotting(vector<vector<int>>& grid) {
         int m = grid.size(), n = grid[0].size();
-        int count = 0;
-        int dir[4][2] = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
 
         queue<pair<int, int>> q;
-        int ones = 0;
+        int count = 0;
 
         for (int i = 0; i < m; i++) {
             for (int j = 0; j < n; j++) {
-                if (grid[i][j] == 2)
+                if (grid[i][j] == 2){
+                    // cout << i << " " << j << endl;   
                     q.push({i, j});
-                else if (grid[i][j] == 1)
-                    ones++;
+                }
+                else if(grid[i][j] == 1)
+                    count++;
             }
         }
 
-        if (ones == 0)
+        if(count == 0)
             return 0;
 
+        int ans = 0;
         while (!q.empty()) {
             int sz = q.size();
-            count++;
 
-            for (int i = 0; i < sz; i++) {
+            for (int k = 0; k < sz; k++) {
                 auto [row, col] = q.front();
                 q.pop();
-
-                for (int j = 0; j < 4; j++) {
-                    int next_row = row + dir[j][0], next_col = dir[j][1] + col;
+                for (int i = 0; i < 4; i++) {
+                    int next_row = row + dir[i][0], next_col = col + dir[i][1];
 
                     if (next_row >= 0 && next_row < m && next_col >= 0 &&
                         next_col < n && grid[next_row][next_col] == 1) {
-                        grid[next_row][next_col] = 2;
                         q.push({next_row, next_col});
+                        grid[next_row][next_col] = 2;
                     }
                 }
             }
+            ans++;
         }
 
         for (int i = 0; i < m; i++) {
             for (int j = 0; j < n; j++) {
-
-                if (grid[i][j] == 1) {
-                    cout << i << " " << j;
+                if (grid[i][j] == 1)
                     return -1;
-                }
+                // cout << grid[i][j] << " ";
             }
+            cout << endl;
         }
 
-        return count - 1;
+        return ans - 1;
     }
 };
