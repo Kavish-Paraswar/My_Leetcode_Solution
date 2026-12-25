@@ -3,20 +3,17 @@ public:
     int subarraySum(vector<int>& nums, int k) {
         int n = nums.size();
 
-        // subarr sum ,count
         unordered_map<int, int> m;
         m[0] = 1;
-        int count = 0;
-        int pref = 0;
+
+        int sum = 0, count = 0;
 
         for (int i = 0; i < n; i++) {
-            pref += nums[i];
-            int need = pref - k;
+            sum += nums[i];
 
-            if (m[need] > 0)
-                count += m[need];
+            count += (m[sum - k]);
 
-            m[pref]++;
+            m[sum]++;
         }
 
         return count;
