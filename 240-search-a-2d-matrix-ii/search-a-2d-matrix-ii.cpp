@@ -3,19 +3,18 @@ public:
     bool searchMatrix(vector<vector<int>>& matrix, int target) {
         int m = matrix.size(), n = matrix[0].size();
 
-        int ptr2 = n - 1, ptr1 = 0;
+        int row = 0, col = n - 1;
 
-        while (ptr1 < m && ptr2 >= 0) {
-            int cur = matrix[ptr1][ptr2];
-
-            if (cur == target) {
+        while (row >= 0 && row < m && col >= 0 && col < n) {
+            if (matrix[row][col] == target) {
                 return true;
-            } else if (cur > target) {
-                ptr2--;
+            } else if (matrix[row][col] > target) {
+                col--;
             } else {
-                ptr1++;
+                row++;
             }
         }
+
         return false;
     }
 };
