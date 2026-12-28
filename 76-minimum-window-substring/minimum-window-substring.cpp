@@ -1,41 +1,53 @@
 class Solution {
 public:
     string minWindow(string s, string t) {
-        int m = s.length(), n = t.length();
-        if (s == t)
-            return s;
-        if (n > m)
+        int n = s.length(), m = t.length();
+
+        if (n < m)
             return "";
 
         vector<int> freq(128, 0);
+        int zeros = 26;
 
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < m; i++) {
+            if (freq[t[i]] == 0) {
+                zeros--;
+            }
             freq[t[i]]++;
         }
 
-        int left = 0, mini = INT_MAX, zeros = 0, start = 0;
+        int left = 0, right = 0;
+        int final_left = 0, final_right = 0, ans = n + 1;
 
-        for (int right = 0; right < m; right++) {
-            if (freq[s[right]] > 0) {
-                zeros++;
-            }
+        while (right < n) {
+
             freq[s[right]]--;
 
-            while (zeros == n) {
-                if (mini > (right - left + 1)) {
-                    mini = right - left + 1;
-                    start = left;
+            if (freq[s[right]] == 0) {
+                zeros++;
+            }
+            right++;
+
+            while (zeros == 26) {
+
+                if (ans > right - left) {
+                    ans = right - left;
+                    final_left = left;
+                    final_right = right;
                 }
 
                 freq[s[left]]++;
-                zeros -= (freq[s[left]] > 0);
+
+                if (freq[s[left]] == 1) {
+                    zeros--;
+                }
                 left++;
             }
         }
 
-        if (mini == INT_MAX)
+        if (ans == n + 1) {
             return "";
-
-        return s.substr(start, mini);
+        }
+        return s.substr(final_left, ans);
     }
 };
