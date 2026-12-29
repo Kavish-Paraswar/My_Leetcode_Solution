@@ -62,7 +62,13 @@ public:
                 continue;
             }
 
-            int ind = __builtin_popcount((unsigned)mask) + 1;
+            int ind = 1;
+            int temp = mask;
+
+            while (temp > 0) {
+                ind += (temp & 1);
+                temp >>= 1;
+            }
 
             for (int node = 0; node < n; node++) {
                 if (mask & (1 << node)) {
@@ -82,10 +88,10 @@ public:
                 }
 
                 if (pre == indegree[node]) {
-                    int newMask = mask | (1 << node);
+                    int temp = mask | (1 << node);
 
-                    dp[newMask] =
-                        max(dp[newMask], dp[mask] + 1LL * score[node] * ind);
+                    dp[temp] =
+                        max(dp[temp], dp[mask] + 1LL * score[node] * ind);
                 }
             }
         }
