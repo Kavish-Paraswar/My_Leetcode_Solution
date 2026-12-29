@@ -3,7 +3,7 @@ public:
     int helper(vector<int>& nums, int threshold, int cur) {
         int sum = 0;
         for (int& num : nums) {
-            sum += ceil((num + cur - 1) / cur);
+            sum += ceil((double)num / cur);
         }
 
         return sum;
