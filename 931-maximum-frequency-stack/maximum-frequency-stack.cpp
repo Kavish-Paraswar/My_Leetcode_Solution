@@ -1,27 +1,27 @@
 class FreqStack {
 public:
     // 2 maps - freq map and another is max count to val map
-    unordered_map<int, int> freq;
+    map<int, int> freq;
+    int maxi_freq = 0;
     map<int, stack<int>> maxi;
     FreqStack() {}
 
     void push(int val) {
         freq[val]++;
+        maxi_freq = max(maxi_freq, freq[val]);
         maxi[freq[val]].push(val);
     }
 
     int pop() {
-        auto it = maxi.rbegin();
+        auto& it = maxi[maxi_freq];
 
-        int cur_top = it->second.top();
-        it->second.pop();
+        int cur_top = it.top();
+        it.pop();
 
         freq[cur_top]--;
-        if (freq[cur_top] == 0)
-            freq.erase(cur_top);
 
-        if (it->second.size() == 0)
-            maxi.erase(freq[cur_top] + 1);
+        if (it.empty())
+            maxi_freq--;
 
         return cur_top;
     }
