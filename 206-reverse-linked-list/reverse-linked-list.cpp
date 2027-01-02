@@ -13,16 +13,14 @@ public:
     ListNode* reverseList(ListNode* head) {
         if (head == nullptr)
             return nullptr;
-        if (head->next == nullptr)
-            return head;
 
-        ListNode *prev = nullptr, *cur = head, *nexty;
+        ListNode *prev = nullptr, *cur = head, *next = head;
 
         while (cur != nullptr) {
-            nexty = cur->next;
+            next = cur->next;
             cur->next = prev;
             prev = cur;
-            cur = nexty;
+            cur = next;
         }
 
         return prev;
